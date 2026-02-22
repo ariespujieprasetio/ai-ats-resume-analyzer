@@ -38,9 +38,9 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-linear-to-br from-slate-900 to-black flex items-center justify-center text-white p-6">
-      <div className="w-full max-w-2xl bg-white/5 backdrop-blur-xl rounded-2xl p-8 shadow-2xl border border-white/10">
+    <div className="w-full max-w-md sm:max-w-xl lg:max-w-2xl bg-white/5 backdrop-blur-xl rounded-2xl p-5 sm:p-8 shadow-2xl border border-white/10">
 
-        <h1 className="text-4xl font-bold mb-2 text-center">
+    <h1 className="text-2xl sm:text-4xl font-bold mb-2 text-center">
           AI ATS Resume Analyzer
         </h1>
         <p className="text-gray-400 text-center mb-6">
@@ -58,7 +58,7 @@ export default function Home() {
               setDragActive(false);
               setFile(e.dataTransfer.files?.[0] || null);
             }}
-            className={`flex flex-col items-center justify-center w-full h-36 border-2 border-dashed rounded-xl cursor-pointer transition mb-4
+            className={`flex flex-col items-center justify-center w-full h-28 sm:h-36 border-2 border-dashed rounded-xl cursor-pointer transition mb-4
             ${
               dragActive
                 ? "border-blue-400 bg-blue-500/10"
@@ -101,7 +101,7 @@ export default function Home() {
 
         <button
           onClick={handleSubmit}
-          className="w-full bg-linear-to-r from-blue-500 to-indigo-600 py-2 rounded-lg font-semibold"
+          className="w-full bg-linear-to-r from-blue-500 to-indigo-600 py-3 sm:py-2 rounded-lg font-semibold"
         >
           {loading ? "Analyzing Resume..." : "Analyze Resume"}
         </button>
@@ -109,7 +109,7 @@ export default function Home() {
         {result && (
           <div className="mt-8 space-y-6">
 
-          <div className="w-32 mx-auto mt-6">
+          <div className="w-24 sm:w-32 mx-auto mt-6">
           <CircularProgressbar
             value={result.atsScore}
             text={`${result.atsScore}`}
@@ -139,7 +139,7 @@ export default function Home() {
                 {result.missingKeywords?.map((k: string) => (
                   <span
                     key={k}
-                    className="bg-red-500/10 text-red-400 px-3 py-1 rounded-full text-sm border border-red-400/20"
+                    className="bg-red-500/10 text-red-400 px-3 py-1 rounded-full text-xs sm:text-sm border border-red-400/20"
                   >
                     {k}
                   </span>
